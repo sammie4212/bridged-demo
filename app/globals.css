@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: 'Epilogue';
+  src: url('https://fonts.gstatic.com/s/epilogue/v17/O4ZMFGj5hxF0EhjimngomvnCCtqb30OXMDLiDJXVigHPVA.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Gradient text for header */
+.gradient-text {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect for navigation */
+.glass-nav {
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Glass button effect */
+.glass-button {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Main blur background */
+.blur-bg {
+  backdrop-filter: blur(21px);
+  -webkit-backdrop-filter: blur(21px);
+}
+
+/* Banner gradient overlay */
+.banner-overlay {
+  background: radial-gradient(
+    ellipse 80% 90% at 25% 20%,
+    rgba(249, 249, 249, 1.0) 2%,
+    rgba(249, 249, 249, 0.7) 50%,
+    rgba(249, 249, 249, 0.5) 100%
+  );
+}
+
+/* Inner shadow effect */
+.inner-shadow {
+  box-shadow: inset -5px -5px 250px 0px rgba(255, 255, 255, 0.02);
+}
+
+/* Bri loading shimmer — infinite, smooth, no bump */
+.bri-shimmer-text {
+  position: relative;
+  display: inline-block;
+
+  background: linear-gradient(
+  90deg,
+  #636366 0%,
+  #e0e0e1 45%,
+  #ceced0 55%,
+  #636366 100%
+);
+  background-size: 200% 100%;  /* pattern is 200% wide */
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: bri-text-shimmer 3s linear infinite;  /* constant speed */
+  will-change: background-position;
+}
+
+@keyframes bri-text-shimmer {
+  0% {
+    background-position: 0% 50%;      /* start at pattern position A */
+  }
+  100% {
+    background-position: -200% 50%;   /* move exactly one full pattern width */
+  }
+}
+
